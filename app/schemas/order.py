@@ -12,9 +12,13 @@ class OrderCreate(BaseModel):
 
 class OrderItemResponse(BaseModel):
     item_id: int
+    name: str
     unit_price: float
     quantity: int
     line_total: float
+
+    class Config:
+        from_attributes = True
 
 class OrderResponse(BaseModel):
     id: int
@@ -23,3 +27,12 @@ class OrderResponse(BaseModel):
     total_amount: float
     created_at: datetime
     items: List[OrderItemResponse]
+
+    class Config:
+        from_attributes = True
+
+class OrderListResponse(BaseModel):
+    orders: List[OrderResponse]
+    total: int
+    page: int
+    page_size: int

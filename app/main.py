@@ -7,12 +7,14 @@ from app.core.database import engine,Base
 from app.models import item, order_item
 from app.models import order
 from app.api import items
+from app.api import orders
 
 
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title= "Inventory & Orders API", dependencies=[Depends(verify_api_key)])
 app.include_router(items.router)
+app.include_router(orders.router)
 
 @app.exception_handler(RequestValidationError)
 def validation_exception_handler(_: Request, exc: RequestValidationError):
