@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import Optional
+from typing import List, Optional
 from datetime import datetime
 
 class ItemCreate(BaseModel):
@@ -26,3 +26,9 @@ class ItemResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+class ItemListResponse(BaseModel):
+    items: List[ItemResponse]
+    total: int
+    page: int
+    page_size: int

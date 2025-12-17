@@ -1,9 +1,15 @@
-from fastapi import Header, HTTPException
+from fastapi import Header, HTTPException, status
 from app.core.config import settings
 
-def verify_api_key(x_api_key:str= Header(...)):
+def verify_api_key(x_api_key: str | None = Header(default=None, alias="X-API-KEY")):
+    if not x_api_key:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Missing API key",
+        )
+
     if x_api_key != settings.API_KEY:
         raise HTTPException(
-            status_code= 403, 
-            detail = "Invalid or missing API key"
-    )
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Invalid API key",
+        )
